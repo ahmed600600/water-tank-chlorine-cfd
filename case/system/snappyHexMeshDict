@@ -1,0 +1,157 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      snappyHexMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+#includeEtc "caseDicts/mesh/generation/snappyHexMeshDict.cfg"
+
+castellatedMesh true;
+snap            true;
+addLayers       true;
+
+geometry
+{
+    inlet
+    {
+        type    triSurface;
+        file    "inlet.stl";
+    }
+    outlet
+    {
+        type    triSurface;
+        file    "outlet.stl";
+    }
+    top
+    {
+        type    triSurface;
+        file    "top.stl";
+    }
+    walls
+    {
+        type    triSurface;
+        file    "walls.stl";
+    }
+    inletPipeZone
+    {
+        type    cylinder;
+        point1  (1.65 0 5.0);
+        point2  (2.60 0 5.0);
+        radius  0.22;
+    }
+    outletPipeZone
+    {
+        type    cylinder;
+        point1  (-1.264 1.061 1.0);
+        point2  (-1.992 1.671 1.0);
+        radius  0.22;
+    }
+    freeSurfaceZone
+    {
+        type    cylinder;
+        point1  (0 0 5.35);
+        point2  (0 0 5.65);
+        radius  2.05;
+    }
+}
+
+castellatedMeshControls
+{
+    refinementSurfaces
+    {
+        walls
+        {
+            level (1 1);
+            patchInfo { type wall; }
+        }
+        top
+        {
+            level (1 1);
+            patchInfo { type patch; }
+        }
+        inlet
+        {
+            level (2 2);
+            patchInfo { type patch; }
+        }
+        outlet
+        {
+            level (2 2);
+            patchInfo { type patch; }
+        }
+    }
+
+    refinementRegions
+    {
+        inletPipeZone
+        {
+            mode    inside;
+            level   2;
+        }
+        outletPipeZone
+        {
+            mode    inside;
+            level   2;
+        }
+        freeSurfaceZone
+        {
+            mode    inside;
+            level   2;
+        }
+    }
+
+    insidePoint         (0.01 0.01 3.5);
+    nCellsBetweenLevels 3;
+    resolveFeatureAngle 30;
+}
+
+snapControls
+{
+    implicitFeatureSnap    true;
+    multiRegionFeatureSnap true;
+}
+
+addLayersControls
+{
+    relativeSizes               true;
+
+    layers
+    {
+        walls
+        {
+            nSurfaceLayers      4;
+        }
+        top
+        {
+            nSurfaceLayers      4;
+        }
+    }
+
+    expansionRatio              1.25;
+    finalLayerThickness         0.4;
+    minThickness                0.1;
+
+    featureAngle                130;
+    nGrow                       0;
+    nRelaxIter                  5;
+    nSmoothSurfaceNormals       1;
+    nSmoothNormals              3;
+    nSmoothThickness            10;
+    maxFaceThicknessRatio       0.5;
+    maxThicknessToMedialRatio   0.3;
+    minMedialAxisAngle          90;
+    nBufferCellsNoExtrude       0;
+    nLayerIter                  50;
+}
+
+// ************************************************************************* //

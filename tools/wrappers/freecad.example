@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Example wrapper to install as ~/.local/bin/freecad
+FREECAD_APPIMAGE="${FREECAD_APPIMAGE:-$HOME/Download/FreeCAD.AppImage}"
+exec "$FREECAD_APPIMAGE" "$@"

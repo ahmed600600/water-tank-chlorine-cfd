@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Example wrapper to install as ~/.local/bin/salome
+SALOME_HOME="${SALOME_HOME:-$HOME/Download/SALOME-9.16.0-native-UB24.04-SRC}"
+
+if [[ ! -f "$SALOME_HOME/env_launch.sh" || ! -x "$SALOME_HOME/salome" ]]; then
+    echo "Error: SALOME installation or launcher not found at: $SALOME_HOME" >&2
+    exit 1
+fi
+
+# shellcheck disable=SC1091
+source "$SALOME_HOME/env_launch.sh"
+exec "$SALOME_HOME/salome" "$@"

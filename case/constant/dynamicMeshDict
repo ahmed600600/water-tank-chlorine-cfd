@@ -1,0 +1,86 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      dynamicMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+topoChanger
+{
+    type            refiner;
+
+    libs            ("libfvMeshTopoChangers.so");
+
+    refineInterval  20;
+
+    nBufferLayers   1;
+
+    maxCells        2000000;
+
+    dumpLevel       true;
+
+    refinementRegions
+    {
+        freeSurface
+        {
+            field               alpha.water;
+            lowerRefineLevel    0.001;
+            upperRefineLevel    0.999;
+            maxRefinement       1;
+        }
+
+        chlorinePlume
+        {
+            field               chlorine.water;
+            lowerRefineLevel    0.005;
+            upperRefineLevel    0.395;
+            maxRefinement       1;
+        }
+
+        turbulence
+        {
+            field               k;
+            lowerRefineLevel    1e-4;
+            upperRefineLevel    1e6;
+            maxRefinement       1;
+        }
+
+        velocityMag
+        {
+            field               magU;
+            lowerRefineLevel    0.05;
+            upperRefineLevel    1e6;
+            maxRefinement       1;
+        }
+
+        chlorineGradient
+        {
+            field               magGradChlorine;
+            lowerRefineLevel    0.02;
+            upperRefineLevel    1e6;
+            maxRefinement       1;
+        }
+    }
+
+    correctFluxes
+    (
+        (phi none)
+        (nHatf none)
+        (rhoPhi none)
+        (alphaPhi.water none)
+        (alphaPhiCorr0.water none)
+        (alphaPhi.air none)
+        (ghf none)
+    );
+}
+
+// ************************************************************************* //

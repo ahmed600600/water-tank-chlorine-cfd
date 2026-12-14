@@ -1,0 +1,24 @@
+# OpenFOAM runtime, mesh, and log outputs (keep case/0.orig/, case/constant/geometry/, case/system/)
+case/processor*/
+case/0/
+case/[1-9]*/
+case/0.[0-9]*/
+case/constant/polyMesh/
+case/postProcessing/
+case/log.*
+
+# Legacy / redundant large archives and 3-digit keyframes
+mesh/tank.unv
+post/post.rar
+post/frame_000s.png
+post/frame_100s.png
+post/frame_250s.png
+post/frame_500s.png
+
+# Python / environment / OS / editor files
+**/__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+*.swp

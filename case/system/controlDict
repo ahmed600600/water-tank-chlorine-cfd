@@ -1,0 +1,147 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  14
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solver          incompressibleVoF;
+
+startFrom       startTime;
+
+startTime       0;
+
+stopAt          endTime;
+
+endTime         500;
+
+deltaT          0.02;
+
+writeControl    adjustableRunTime;
+
+writeInterval   5;
+
+purgeWrite      0;
+
+writeFormat     binary;
+
+writePrecision  6;
+
+writeCompression off;
+
+timeFormat      general;
+
+timePrecision   6;
+
+runTimeModifiable yes;
+
+adjustTimeStep  yes;
+
+maxCo           6.0;
+
+maxAlphaCo      1.0;
+
+maxDeltaT       0.5;
+
+functions
+{
+    chlorineTransport
+    {
+        #includeEtc     "caseDicts/functions/solvers/phaseScalarTransport.cfg"
+        field           chlorine.water;
+        solveAlphaPhi   true;
+        p               p_rgh;
+        residualAlpha   1e-3;
+        diffusivity     viscosity;
+        alphal          1.25e-3;
+        alphat          1.43;
+        writeAlphaField true;
+        writeControl    writeTime;
+    }
+
+    magU
+    {
+        type            mag;
+        libs            ("libfieldFunctionObjects.so");
+        field           U;
+        result          magU;
+        executeControl  timeStep;
+        executeInterval 1;
+        writeControl    none;
+    }
+
+    gradChlorine
+    {
+        type            grad;
+        libs            ("libfieldFunctionObjects.so");
+        field           chlorine.water;
+        result          gradChlorine;
+        executeControl  timeStep;
+        executeInterval 1;
+        writeControl    none;
+    }
+
+    magGradChlorine
+    {
+        type            mag;
+        libs            ("libfieldFunctionObjects.so");
+        field           gradChlorine;
+        result          magGradChlorine;
+        executeControl  timeStep;
+        executeInterval 1;
+        writeControl    none;
+    }
+
+    outletChlorine
+    {
+        #includeEtc     "caseDicts/functions/surfaceFieldValue/patchValue.cfg"
+        patch           outlet;
+        fields          (chlorine.water alpha.water);
+        operation       areaAverage;
+        writeControl    runTime;
+        writeInterval   1;
+    }
+
+    waterVolume
+    {
+        #includeEtc     "caseDicts/functions/volFieldValue/volIntegrate.cfg"
+        fields          (alpha.water);
+        writeControl    runTime;
+        writeInterval   5;
+    }
+
+    chlorineMax
+    {
+        #includeEtc     "caseDicts/functions/volFieldValue/cellMax.cfg"
+        fields          (chlorine.water);
+        writeControl    runTime;
+        writeInterval   5;
+    }
+
+    chlorineMin
+    {
+        #includeEtc     "caseDicts/functions/volFieldValue/cellMin.cfg"
+        fields          (chlorine.water);
+        writeControl    runTime;
+        writeInterval   5;
+    }
+
+    stopAtMinDeltaT
+    {
+        type            stopAtTimeStep;
+        libs            ("libutilityFunctionObjects.so");
+        minDeltaT       0.01;
+        action          writeNow;
+    }
+}
+
+// ************************************************************************* //

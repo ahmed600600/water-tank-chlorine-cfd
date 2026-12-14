@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "freecad": {
+      "command": "${CFD_MCPS_DIR}/freecad-mcp/.venv/bin/freecad-mcp",
+      "disabled": false
+    },
+    "openfoam": {
+      "args": [
+        "${CFD_MCPS_DIR}/openfoam-mcp/run_server.py"
+      ],
+      "command": "${CFD_MCPS_DIR}/openfoam-mcp/.venv/bin/python",
+      "disabled": false,
+      "env": {
+        "FOAM_APPBIN": "${OPENFOAM_DIR}/platforms/linux64GccDPInt32Opt/bin",
+        "FOAM_TUTORIALS": "${OPENFOAM_DIR}/tutorials",
+        "OPENFOAM_MCP_TRANSPORT": "stdio",
+        "WM_PROJECT_DIR": "${OPENFOAM_DIR}",
+        "WM_PROJECT_VERSION": "${OPENFOAM_VERSION}"
+      }
+    },
+    "paraview": {
+      "args": [
+        "${CFD_MCPS_DIR}/paraview-mcp/paraview_mcp_server.py"
+      ],
+      "command": "${CFD_MCPS_DIR}/paraview-mcp/.venv/bin/python",
+      "disabled": false
+    },
+    "salome": {
+      "command": "${CFD_MCPS_DIR}/salome-mcp/.venv/bin/salome-mcp",
+      "disabled": false
+    }
+  }
+}
